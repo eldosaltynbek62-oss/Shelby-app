@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-14 18:57",
+  "updated_at": "2026-12-14 18:58",
   "users": {
     "8596540184": {
       "uid": 8596540184,
       "username": "V1pshelby",
       "name": "Shelby #web #Java",
-      "balance": 0,
+      "balance": 5000000,
       "plan": "free",
       "joined_at": "2026-12-14 18:35",
-      "last_seen": "2026-12-14 18:57"
+      "last_seen": "2026-12-14 18:58"
     }
   },
   "pending_kaspi": [],
