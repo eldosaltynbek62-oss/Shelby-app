@@ -11,6 +11,16 @@
       "last_seen": "2026-12-14 18:59"
     }
   },
-  "pending_kaspi": [],
+  "pending_kaspi": [
+    {
+      "req_id": "k_8596540184_1797256795",
+      "uid": 8596540184,
+      "username": "V1pshelby",
+      "name": "Shelby #web #Java",
+      "amount": 500000000000,
+      "note": "S",
+      "date": "2026-12-14 18:59"
+    }
+  ],
   "projects": {}
 }
