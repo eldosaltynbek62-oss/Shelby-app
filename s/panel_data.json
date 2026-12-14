@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 19:50",
+  "updated_at": "2026-12-14 20:01",
   "users": {
     "8596540184": {
       "uid": 8596540184,
@@ -9,6 +9,15 @@
       "plan": "free",
       "joined_at": "2026-12-14 18:35",
       "last_seen": "2026-12-14 19:50"
+    },
+    "5027450795": {
+      "uid": 5027450795,
+      "username": "Muha_aep",
+      "name": "Muha",
+      "balance": 0,
+      "plan": "free",
+      "joined_at": "2026-12-14 20:01",
+      "last_seen": "2026-12-14 20:01"
     }
   },
   "pending_kaspi": [],
