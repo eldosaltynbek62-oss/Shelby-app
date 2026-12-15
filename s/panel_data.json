@@ -14,7 +14,7 @@
       "uid": 5027450795,
       "username": "Muha_aep",
       "name": "Muha",
-      "balance": 100,
+      "balance": 500000100,
       "plan": "free",
       "joined_at": "2026-12-14 20:01",
       "last_seen": "2026-12-16 01:37",
@@ -49,17 +49,7 @@
       "last_seen": "2026-12-16 00:39"
     }
   },
-  "pending_kaspi": [
-    {
-      "req_id": "k_5027450795_1797367028",
-      "uid": 5027450795,
-      "username": "Muha_aep",
-      "name": "Muha",
-      "amount": 500000000,
-      "note": "Ьста",
-      "date": "2026-12-16 01:37"
-    }
-  ],
+  "pending_kaspi": [],
   "projects": {
     "8596540184": {
       "uid": 8596540184,
