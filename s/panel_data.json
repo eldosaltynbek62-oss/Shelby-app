@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 01:25",
+  "updated_at": "2026-12-16 01:26",
   "users": {
     "8596540184": {
       "uid": 8596540184,
@@ -8,7 +8,7 @@
       "balance": 500105000000,
       "plan": "free",
       "joined_at": "2026-12-14 18:35",
-      "last_seen": "2026-12-16 01:25"
+      "last_seen": "2026-12-16 01:26"
     },
     "5027450795": {
       "uid": 5027450795,
@@ -48,7 +48,31 @@
     }
   },
   "pending_kaspi": [],
-  "projects": {},
+  "projects": {
+    "8596540184": {
+      "uid": 8596540184,
+      "username": "V1pshelby",
+      "owner_name": "Shelby #web #Java",
+      "name": "TEST ULTRA",
+      "ip": "5.182.4.101:4121",
+      "plan": "reskin",
+      "color": "F59E0B",
+      "donate": 50000,
+      "money": 200,
+      "lvl": 1,
+      "vip": 1,
+      "package_name": "com.hai.rp",
+      "tg_link": "Shelby",
+      "vk_link": "t.me/shelby_studio",
+      "site_link": "t.me/shelby_studio",
+      "updated_at": "2026-12-16 01:26",
+      "weekly_stats": {
+        "peak": 0,
+        "avg": 0,
+        "days": []
+      }
+    }
+  },
   "promos": {},
   "banned": [],
   "admins": {
