@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 00:39",
+  "updated_at": "2026-12-16 01:06",
   "users": {
     "8596540184": {
       "uid": 8596540184,
@@ -8,7 +8,7 @@
       "balance": 500105000000,
       "plan": "free",
       "joined_at": "2026-12-14 18:35",
-      "last_seen": "2026-12-15 23:24"
+      "last_seen": "2026-12-16 01:06"
     },
     "5027450795": {
       "uid": 5027450795,
@@ -72,5 +72,11 @@
         "days": []
       }
     }
-  }
+  },
+  "promos": {},
+  "banned": [],
+  "admins": {},
+  "tickets": [],
+  "news": [],
+  "perehodnik_banner": "by. t.me/shelby_studios"
 }
