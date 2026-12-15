@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 01:36",
+  "updated_at": "2026-12-16 01:37",
   "users": {
     "8596540184": {
       "uid": 8596540184,
@@ -17,7 +17,7 @@
       "balance": 100,
       "plan": "free",
       "joined_at": "2026-12-14 20:01",
-      "last_seen": "2026-12-16 01:32",
+      "last_seen": "2026-12-16 01:37",
       "wheel_last_ts": 1797366564,
       "wheel_last_prize": "100 ₸"
     },
@@ -49,7 +49,17 @@
       "last_seen": "2026-12-16 00:39"
     }
   },
-  "pending_kaspi": [],
+  "pending_kaspi": [
+    {
+      "req_id": "k_5027450795_1797367028",
+      "uid": 5027450795,
+      "username": "Muha_aep",
+      "name": "Muha",
+      "amount": 500000000,
+      "note": "Ьста",
+      "date": "2026-12-16 01:37"
+    }
+  ],
   "projects": {
     "8596540184": {
       "uid": 8596540184,
