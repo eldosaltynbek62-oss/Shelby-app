@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 23:25",
+  "updated_at": "2026-12-16 00:24",
   "users": {
     "8596540184": {
       "uid": 8596540184,
@@ -27,6 +27,15 @@
       "plan": "free",
       "joined_at": "2026-12-15 23:23",
       "last_seen": "2026-12-15 23:25"
+    },
+    "9134958615": {
+      "uid": 9134958615,
+      "username": "Dev_Alikhan",
+      "name": "Ali",
+      "balance": 0,
+      "plan": "free",
+      "joined_at": "2026-12-16 00:24",
+      "last_seen": "2026-12-16 00:24"
     }
   },
   "pending_kaspi": [],
