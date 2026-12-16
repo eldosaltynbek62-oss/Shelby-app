@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 13:38",
+  "updated_at": "2026-12-16 13:42",
   "users": {
     "8596540184": {
       "uid": 8596540184,
@@ -17,7 +17,7 @@
       "balance": 500000100,
       "plan": "free",
       "joined_at": "2026-12-14 20:01",
-      "last_seen": "2026-12-16 01:37",
+      "last_seen": "2026-12-16 13:41",
       "wheel_last_ts": 1797366564,
       "wheel_last_prize": "100 ₸"
     },
@@ -59,6 +59,15 @@
       "plan": "free",
       "joined_at": "2026-12-16 13:37",
       "last_seen": "2026-12-16 13:38"
+    },
+    "6813279661": {
+      "uid": 6813279661,
+      "username": "Adely_ae",
+      "name": "М",
+      "balance": 0,
+      "plan": "free",
+      "joined_at": "2026-12-16 13:42",
+      "last_seen": "2026-12-16 13:42"
     }
   },
   "pending_kaspi": [],
