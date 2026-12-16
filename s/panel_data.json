@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 13:36",
+  "updated_at": "2026-12-16 13:37",
   "users": {
     "8596540184": {
       "uid": 8596540184,
@@ -25,10 +25,13 @@
       "uid": 1625729079,
       "username": "D3v_Era2",
       "name": "Era",
-      "balance": 500,
+      "balance": 700,
       "plan": "free",
       "joined_at": "2026-12-15 23:23",
-      "last_seen": "2026-12-16 13:36"
+      "last_seen": "2026-12-16 13:36",
+      "completed_quests": [
+        "sub_channel"
+      ]
     },
     "9134958615": {
       "uid": 9134958615,
@@ -47,6 +50,15 @@
       "plan": "free",
       "joined_at": "2026-12-16 00:39",
       "last_seen": "2026-12-16 00:39"
+    },
+    "8902873818": {
+      "uid": 8902873818,
+      "username": "ZtxManager",
+      "name": "Manager ( ZTX )",
+      "balance": 0,
+      "plan": "free",
+      "joined_at": "2026-12-16 13:37",
+      "last_seen": "2026-12-16 13:37"
     }
   },
   "pending_kaspi": [],
