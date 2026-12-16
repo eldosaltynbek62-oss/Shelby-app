@@ -115,9 +115,10 @@
       "username": "@ZtxManager",
       "subject": "Kak",
       "message": "Эу",
-      "status": "open",
-      "reply": "",
-      "created_at": "2026-12-16 13:38"
+      "status": "answered",
+      "reply": "Сгл",
+      "created_at": "2026-12-16 13:38",
+      "answered_by": "Shelby #web #Java"
     }
   ],
   "news": [],
