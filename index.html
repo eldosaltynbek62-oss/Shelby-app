@@ -210,6 +210,20 @@
         </button>
       </div>
 
+      <!-- Mod Preview (Before Buying) -->
+      <button id="open-mod-preview-btn" class="w-full glass-card snow-cap rounded-3xl p-3.5 text-left border border-emerald-400/35 hover:border-emerald-300/70 transition relative overflow-hidden">
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-xl shrink-0">📦</div>
+            <div>
+              <div id="mod-preview-card-title" class="text-xs font-extrabold text-white">Что есть в моде? <span class="text-emerald-300">· Обзор</span></div>
+              <div id="mod-preview-card-sub" class="text-[10px] text-zinc-300 mt-0.5">⚡ 150+ онлайн · 🇰🇿 Қазақша бар · Топ системы мода</div>
+            </div>
+          </div>
+          <span id="mod-preview-card-badge" class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-extrabold shrink-0">👀 Смотреть</span>
+        </div>
+      </button>
+
       <!-- 2027 Countdown & Daily Bonus Banner -->
       <button id="open-event2027-btn" class="w-full glass-card snow-cap rounded-3xl p-3.5 text-left border border-sky-400/30 hover:border-sky-300/60 transition relative overflow-hidden">
         <div class="flex items-center justify-between gap-2">
@@ -254,13 +268,13 @@
           <div class="text-xs font-extrabold text-white">Моя БД</div>
           <div class="text-[10px] text-zinc-400 mt-0.5">Деньги · Админка</div>
         </button>
-        <button id="open-cache-soon-btn" class="glass-card rounded-3xl p-3.5 text-left border border-white/10 opacity-85">
+        <button id="open-cache-soon-btn" class="glass-card rounded-3xl p-3.5 text-left border border-violet-400/30 hover:border-violet-300/60 transition">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-xl">⚡</span>
-            <span class="px-2 py-0.5 rounded-full bg-violet-500/25 text-violet-300 text-[9px] font-extrabold">СКОРО</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold">АКТИВНО</span>
           </div>
           <div class="text-xs font-extrabold text-white">Кэш Переходника</div>
-          <div class="text-[10px] text-zinc-400 mt-0.5">Авто-обновление</div>
+          <div class="text-[10px] text-zinc-400 mt-0.5">ZIP-кэш · Обновление</div>
         </button>
       </div>
 
@@ -573,6 +587,13 @@
         <input id="support-subj-input" type="text" placeholder="Тема обращения (например: Помощь с модом)" class="w-full rounded-2xl px-3 py-2.5 text-xs" />
         <textarea id="support-msg-input" rows="3" placeholder="Опишите проблему подробно — тикет получат все админы..." class="w-full rounded-2xl p-3 text-xs resize-none"></textarea>
         <button id="send-support-btn" class="w-full py-3 rounded-2xl brand-grad text-white text-xs font-bold">📨 Отправить тикет</button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 space-y-2.5 border border-rose-500/20">
+        <div class="text-sm font-bold text-rose-300">🚨 Жалоба на читера / игрока</div>
+        <input id="rep-nick-in" type="text" placeholder="Ник нарушителя (напр: Vasya_Cheat)" class="w-full rounded-2xl px-3 py-2 text-xs" />
+        <input id="rep-reason-in" type="text" placeholder="Причина (чит, оск, багоюз)" class="w-full rounded-2xl px-3 py-2 text-xs" />
+        <button id="send-report-btn" class="w-full py-2.5 rounded-2xl bg-rose-500/25 border border-rose-400/30 text-rose-200 text-xs font-extrabold">🚨 Отправить жалобу</button>
       </div>
 
       <div class="glass-card rounded-3xl p-4 space-y-2.5">
@@ -961,7 +982,8 @@
       const catalog = [
         { id: 'ultra', icon: '👑', name: 'ULTRA (Лаунчер + Мод + Автодонат)', price: 4990, stars: 500, desc: 'Максимальная сборка: управление модом, бонусы, статистика онлайна и автодонат.' },
         { id: 'mod_only', icon: '📦', name: 'Тек Мод + База (shelby.amx)', price: 2490, stars: 250, desc: 'Готовый скомпилированный мод под ваш IP и database.sql без лаунчера.' },
-        { id: 'reskin', icon: '🎨', name: 'Только лаунчер (Рескин)', price: 1490, stars: 150, desc: 'Сборка ТОЛЬКО лаунчера и Переходника (без мода, FTP и БД): название, иконка, цвет, IP.' }
+        { id: 'reskin', icon: '🎨', name: 'Только лаунчер (Рескин)', price: 1490, stars: 150, desc: 'Сборка ТОЛЬКО лаунчера и Переходника (без мода, FTP и БД): название, иконка, цвет, IP.' },
+        { id: 'shelby_plus', icon: '👑', name: 'Shelby+ VIP (30 дней)', price: 2990, stars: 300, desc: 'Свой текст вместо by. t.me/shelby_studios, приоритетная сборка и VIP-статус.' }
       ];
 
       const faqs = [
@@ -1115,7 +1137,7 @@
         ].join('\n');
       }
 
-      let remotePanelData = { users: {}, pending_kaspi: [], projects: {}, loaded: false };
+      let remotePanelData = { users: {}, pending_kaspi: [], projects: {}, promos: {}, banned: [], admins: {}, tickets: [], news: [], perehodnik_banner: 'by. t.me/shelby_studios', loaded: false };
 
       async function fetchPanelData() {
         try {
@@ -1126,6 +1148,12 @@
             users: data.users || {},
             pending_kaspi: Array.isArray(data.pending_kaspi) ? data.pending_kaspi : [],
             projects: data.projects || {},
+            promos: data.promos || {},
+            banned: Array.isArray(data.banned) ? data.banned : [],
+            admins: data.admins || {},
+            tickets: Array.isArray(data.tickets) ? data.tickets : [],
+            news: Array.isArray(data.news) ? data.news : [],
+            perehodnik_banner: data.perehodnik_banner || 'by. t.me/shelby_studios',
             loaded: true,
           };
           const uid = String(state.user.id || '');
@@ -1481,6 +1509,22 @@
       function purchaseItem(itemId) {
         if (itemId === 'reskin') {
           openLauncherOnlyModal();
+          return;
+        }
+        if (itemId === 'shelby_plus') {
+          openModal('👑 Shelby+ VIP (2 990 ₸ / 30 дн.)', `
+            <div class="space-y-2.5">
+              <div class="text-[11px] text-amber-300">Свой текст вместо «by. t.me/shelby_studios» в Переходнике и приоритет сборки.</div>
+              <input id="vip-banner-in" type="text" placeholder="Ваш текст (например: by. t.me/my_server)" class="w-full rounded-xl px-3 py-2 text-xs" />
+              <button id="vip-buy-go" class="w-full py-3 rounded-2xl brand-grad text-white text-xs font-extrabold">👑 Активировать за 2 990 ₸</button>
+            </div>
+          `);
+          document.getElementById('vip-buy-go').addEventListener('click', () => {
+            const banner = document.getElementById('vip-banner-in').value.trim();
+            if (tg && tg.sendData) tg.sendData(JSON.stringify({ action: 'buy_shelby_plus', banner }));
+            showToast('👑 Запрос на активацию Shelby+ VIP отправлен!');
+            closeModal();
+          });
           return;
         }
         const item = catalog.find(x => x.id === itemId);
@@ -2748,6 +2792,7 @@
                 <option value="check_player">🔍 Профиль игрока</option>
                 <option value="ban_player">🔨 Забанить игрока</option>
                 <option value="unban_player">✅ Разбанить игрока</option>
+                <option value="check_twinks">🕵️ Найти твинки (по IP)</option>
               </select>
               <input id="mq-val" type="text" placeholder="Сумма / Ур. / Префикс / Ник" value="50000" class="rounded-xl px-2.5 py-2 text-xs" />
             </div>
@@ -2762,9 +2807,24 @@
                 <button id="mq-ai-promo-btn" class="px-3 py-1.5 rounded-xl bg-violet-500/25 text-violet-200 text-xs font-bold">🤖 ИИ Промо</button>
               </div>
             </div>
-            <div class="pt-1 border-t border-white/10 flex gap-1.5">
-              <input id="mq-ping-ip" type="text" placeholder="IP:Port сервера (для пинга)" value="${lp.ip || state.draft.ip || ''}" class="flex-1 rounded-xl px-2.5 py-1.5 text-xs" />
-              <button id="mq-ping-btn" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-bold">📡 Пинг</button>
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+              <button id="mq-audit-btn" class="py-2 rounded-xl bg-rose-500/20 text-rose-200 text-[10px] font-extrabold">🛡️ Анти-Чит Аудит</button>
+              <button id="mq-logs-btn" class="py-2 rounded-xl bg-sky-500/20 text-sky-200 text-[10px] font-extrabold">📜 Логи БД</button>
+              <button id="mq-backup-btn" class="py-2 rounded-xl bg-emerald-500/20 text-emerald-200 text-[10px] font-extrabold">💾 Бэкап .SQL</button>
+              <button id="mq-x2-btn" class="py-2 rounded-xl bg-amber-500/20 text-amber-200 text-[10px] font-extrabold">🔥 X2 Акция</button>
+            </div>
+            <div class="pt-1 border-t border-white/10 space-y-1.5">
+              <div class="text-[10px] text-amber-300 font-bold">🖥️ RCON Консоль + Пинг + График:</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <input id="mq-ping-ip" type="text" placeholder="IP:Port сервера" value="${lp.ip || state.draft.ip || ''}" class="rounded-xl px-2.5 py-1.5 text-xs" />
+                <input id="mq-rcon-pw" type="password" placeholder="RCON Пароль" class="rounded-xl px-2.5 py-1.5 text-xs" />
+              </div>
+              <div class="flex gap-1.5">
+                <input id="mq-rcon-cmd" type="text" placeholder="Команда (say Привет / gmx)" class="flex-1 rounded-xl px-2.5 py-1.5 text-xs" />
+                <button id="mq-rcon-btn" class="px-2.5 py-1.5 rounded-xl bg-amber-500/25 text-amber-200 text-[10px] font-extrabold">RCON</button>
+                <button id="mq-ping-btn" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">📡 Пинг</button>
+              </div>
+              <canvas id="mq-online-chart" width="320" height="75" class="w-full rounded-xl bg-black/30 p-1"></canvas>
             </div>
           </div>
         `);
@@ -2812,6 +2872,55 @@
           showToast('🤖 ИИ создаёт промокод в MySQL!');
           closeModal();
         });
+        const oc = document.getElementById('mq-online-chart');
+        if (oc && oc.getContext) {
+          const ctx = oc.getContext('2d');
+          const pts = [18, 26, 34, 29, 48, 62, 55];
+          const days = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+          ctx.clearRect(0, 0, 320, 75);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          pts.forEach((v, i) => {
+            const x = 20 + i * 46;
+            const y = 58 - (v / 70) * 44;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '9px Inter';
+            ctx.fillText(days[i], x - 5, 71);
+          });
+          ctx.stroke();
+        }
+        document.getElementById('mq-audit-btn').addEventListener('click', () => {
+          const payload = { action: 'server_mysql_manage', ...readDbFields(), nick: '_', op: 'audit_anticheat', value: '' };
+          if (!payload.host || !payload.db_user || !payload.db_name) { showToast('Заполните Host, User и DB'); return; }
+          if (tg && tg.sendData) tg.sendData(JSON.stringify(payload));
+          showToast('🛡️ Анти-Чит Аудит запущен!'); closeModal();
+        });
+        document.getElementById('mq-logs-btn').addEventListener('click', () => {
+          const payload = { action: 'server_mysql_manage', ...readDbFields(), nick: '_', op: 'server_logs', value: '' };
+          if (!payload.host || !payload.db_user || !payload.db_name) { showToast('Заполните Host, User и DB'); return; }
+          if (tg && tg.sendData) tg.sendData(JSON.stringify(payload));
+          showToast('📜 Запрос логов отправлен!'); closeModal();
+        });
+        document.getElementById('mq-backup-btn').addEventListener('click', () => {
+          const payload = { action: 'mysql_backup', ...readDbFields() };
+          if (!payload.host || !payload.db_user || !payload.db_name) { showToast('Заполните Host, User и DB'); return; }
+          if (tg && tg.sendData) tg.sendData(JSON.stringify(payload));
+          showToast('💾 Бэкап .SQL отправлен в бот!'); closeModal();
+        });
+        document.getElementById('mq-x2-btn').addEventListener('click', () => {
+          if (tg && tg.sendData) tg.sendData(JSON.stringify({ action: 'toggle_x2' }));
+          showToast('🔥 Переключение X2 акции отправлено!'); closeModal();
+        });
+        document.getElementById('mq-rcon-btn').addEventListener('click', () => {
+          const ip = document.getElementById('mq-ping-ip').value.trim();
+          const rcon_pass = document.getElementById('mq-rcon-pw').value;
+          const cmd = document.getElementById('mq-rcon-cmd').value.trim();
+          if (!ip || !rcon_pass || !cmd) { showToast('Укажите IP, RCON пароль и команду'); return; }
+          if (tg && tg.sendData) tg.sendData(JSON.stringify({ action: 'samp_rcon', ip, rcon_pass, cmd }));
+          showToast('🖥️ RCON команда отправлена!'); closeModal();
+        });
         document.getElementById('mq-ping-btn').addEventListener('click', () => {
           const ip = document.getElementById('mq-ping-ip').value.trim();
           if (!ip) { showToast('Введите IP:Port сервера'); return; }
@@ -2824,7 +2933,30 @@
       document.getElementById('open-wheel-btn').addEventListener('click', openWheelModal);
       document.getElementById('open-quests-btn').addEventListener('click', openQuestsModal);
       document.getElementById('open-mysql-mgr-btn').addEventListener('click', openMysqlManagerModal);
-      document.getElementById('open-cache-soon-btn').addEventListener('click', () => showToast('⚡ Обновление кэша Переходника появится совсем скоро!'));
+      document.getElementById('open-cache-soon-btn').addEventListener('click', () => {
+        openModal('⚡ Кэш Переходника (ZIP-обновление)', `
+          <div class="space-y-2.5">
+            <div class="text-[11px] text-sky-300">Укажите прямую ссылку на ZIP-кэш (скины, машины, карты), чтобы игроки обновляли его без переустановки APK.</div>
+            <input id="cache-url-in" type="url" placeholder="https://.../cache.zip" class="w-full rounded-xl px-3 py-2 text-xs" />
+            <button id="cache-url-save" class="w-full py-2.5 rounded-2xl brand-grad text-white text-xs font-extrabold">💾 Сохранить кэш для Переходника</button>
+          </div>
+        `);
+        document.getElementById('cache-url-save').addEventListener('click', () => {
+          const cache_url = document.getElementById('cache-url-in').value.trim();
+          if (!cache_url) { showToast('Введите ссылку на ZIP кэш'); return; }
+          if (tg && tg.sendData) tg.sendData(JSON.stringify({ action: 'save_cache_url', cache_url }));
+          showToast('⚡ Кэш обновлён!'); closeModal();
+        });
+      });
+      document.getElementById('send-report-btn')?.addEventListener('click', () => {
+        const nick = document.getElementById('rep-nick-in').value.trim();
+        const reason = document.getElementById('rep-reason-in').value.trim();
+        if (!nick || !reason) { showToast('Заполните ник и причину'); return; }
+        if (tg && tg.sendData) tg.sendData(JSON.stringify({ action: 'player_report', nick, reason }));
+        document.getElementById('rep-nick-in').value = '';
+        document.getElementById('rep-reason-in').value = '';
+        showToast('🚨 Жалоба отправлена администрации!');
+      });
 
       function renderTicketsAndAdmins() {
         const tickets = remotePanelData.tickets || [];
@@ -2922,11 +3054,17 @@
       let curLang = localStorage.getItem('shelby_lang') || 'ru';
       const dictKz = {
         home: 'Басты бет', store: 'Дүкен', builder: 'Құрастыру', support: 'Көмек', profile: 'Профиль',
-        wheel: 'Сәттілік дөңгелегі', quests: 'Квесттер', mydb: 'Менің ДБ', cache: 'Кэш (Жақында)'
+        wheel: 'Сәттілік дөңгелегі', quests: 'Квесттер', mydb: 'Менің ДБ', cache: 'Переходник кэші',
+        modTitle: 'Модта не бар? · Мықты жүйелер',
+        modSub: '⚡ 150+ онлайн · 🇰🇿 Қазақша бар · Дроп, БП, Бизнес',
+        modBadge: '👀 Қарау'
       };
       const dictRu = {
         home: 'Главная', store: 'Магазин', builder: 'Сборка', support: 'Помощь', profile: 'Профиль',
-        wheel: 'Колесо удачи', quests: 'Квесты', mydb: 'Моя БД', cache: 'Кэш Переходника'
+        wheel: 'Колесо удачи', quests: 'Квесты', mydb: 'Моя БД', cache: 'Кэш Переходника',
+        modTitle: 'Что есть в моде? · Обзор',
+        modSub: '⚡ 150+ онлайн · 🇰🇿 Қазақша бар · Топ системы мода',
+        modBadge: '👀 Смотреть'
       };
       function applyLang() {
         const d = curLang === 'kz' ? dictKz : dictRu;
@@ -2942,6 +3080,9 @@
         setTxt('#open-quests-btn .text-white', d.quests);
         setTxt('#open-mysql-mgr-btn .text-white', d.mydb);
         setTxt('#open-cache-soon-btn .text-white', d.cache);
+        setTxt('#mod-preview-card-title', d.modTitle);
+        setTxt('#mod-preview-card-sub', d.modSub);
+        setTxt('#mod-preview-card-badge', d.modBadge);
       }
       document.getElementById('lang-toggle-btn')?.addEventListener('click', () => {
         curLang = curLang === 'ru' ? 'kz' : 'ru';
@@ -2950,6 +3091,65 @@
         showToast(curLang === 'kz' ? 'Тіл: Қазақша 🇰🇿' : 'Язык: Русский');
       });
       applyLang();
+
+      // --- Mod Preview Modal (Before Buying) ---
+      function openModPreviewModal() {
+        const isKz = curLang === 'kz';
+        const systems = isKz ? [
+          ['⚡ 150+ онлайнға оптимизация', 'Жоғары жүктемеге дайын: crashdetect, profiler, асинхронды MySQL — лагсыз, крашсыз 150+ ойыншыны еркін көтереді'],
+          ['🇰🇿 Қазақша нұсқасы бар', 'Сервер атауы, диалогтар, HUD және хабарландырулар қазақша + орысша тілдерге толық бейімделген'],
+          ['📦 Дроптар, Контейнерлер & Қара нарық', 'Airdrop, контейнер ашу, аукцион (marketplace), сирек скиндер мен эксклюзив көліктер'],
+          ['🎟️ Black Pass (Маусымдық Battle Pass)', 'Дайын деңгейлер, күнделікті тапсырмалар, VIP/донат сыйлықтар жүйесі'],
+          ['👨‍👩‍👧‍👦 Отбасы, Автопарк & Тюнинг', 'Отбасылық соғыстар, жеке гараж/қойма, автокөлік тюнингі мен нөмірлер'],
+          ['🏢 Бизнес, АЗС, Құрылыс & Жұмыстар', 'Дайын экономика: құрылыс компаниясы, өрт сөндіруші, АЗС, дүкендер мен пассивті табыс'],
+          ['🚓 ФСИН, ПД, ОПГ & Фракциялар', 'Толық фракция жүйесі: түрме, күзет, қашу, рация, склад және арнайы формалар'],
+          ['🎒 Заманауи Инвентарь & Аксессуарлар', 'Ыңғайлы инвентарь, скиндер, аксессуар дүкені және кейстер'],
+          ['🛡️ Античит + Админ-панель + Логтар', 'Читерлерді лезде анықтайтын античит, толық админ-меню және MySQL логтар'],
+          ['🤖 Кілтке тапсыру (Под ключ)', 'Сіздің атауыңыз, HEX-түсіңіз, 95 файл FTP-ға, MySQL авто-импорт + 2 МБ Переходник APK']
+        ] : [
+          ['⚡ Оптимизация под 150+ онлайн', 'Устойчив к нагрузкам: profiler, crashdetect, быстрый MySQL — стабильно держит 150+ игроков без лагов и вылетов'],
+          ['🇰🇿 Есть казахский язык (ҚАЗ / РУС)', 'Полная поддержка казахской и русской локализации: названия, диалоги, HUD и интерфейс под ваш проект'],
+          ['📦 Дропы, Контейнеры и Маркетплейс', 'Аирдропы, открытие контейнеров, аукцион между игроками, редкие скины и авто'],
+          ['🎟️ Black Pass (Сезонный Battle Pass)', 'Готовая система уровней, ежедневных заданий и донат-наград как на топ-проектах'],
+          ['👨‍👩‍👧‍👦 Семьи, Автопарк и Тюнинг', 'Семейные захваты, личные автопарки, склады, тюнинг и кастомные номера'],
+          ['🏢 Бизнесы, АЗС, Стройка и Работы', 'Проработанная экономика: стройкомпания, пожарные, АЗС, аукционы и бизнесы'],
+          ['🚓 ФСИН, ПД, ОПГ и Фракции', 'Все основные фракции: тюрьма ФСИН, охрана, побеги, склады, ранги и рации'],
+          ['🎒 Современный Инвентарь и Аксессуары', 'Красивый инвентарь, магазин аксессуаров, скины и донат-кейсы'],
+          ['🛡️ Античит + Админ-панель + Логи', 'Защита от читеров, удобная панель администратора и полная история логов в MySQL'],
+          ['🤖 Установка под ключ за 5 минут', 'Ваше название, HEX-цвет, заливка 95 файлов по FTP, импорт БД + готовый 2 МБ Переходник APK']
+        ];
+
+        const html = `
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="rounded-2xl bg-sky-500/15 border border-sky-400/35 p-2.5 text-center">
+                <div class="text-sm font-black text-sky-300">⚡ 150+</div>
+                <div class="text-[10px] font-bold text-white">${isKz ? 'Онлайн көтереді' : 'Оптимизированный онлайн'}</div>
+              </div>
+              <div class="rounded-2xl bg-emerald-500/15 border border-emerald-400/35 p-2.5 text-center">
+                <div class="text-sm font-black text-emerald-300">🇰🇿 ҚАЗ / РУС</div>
+                <div class="text-[10px] font-bold text-white">${isKz ? 'Қазақша түрі бар' : 'Есть казахская версия'}</div>
+              </div>
+            </div>
+            <div class="space-y-2 max-h-[54vh] overflow-y-auto pr-1">
+              ${systems.map(([t, d]) => `
+                <div class="rounded-2xl bg-white/[0.04] border border-emerald-400/20 p-2.5">
+                  <div class="text-[11px] font-extrabold text-emerald-300">${t}</div>
+                  <div class="text-[10px] text-zinc-300 mt-0.5 leading-relaxed">${d}</div>
+                </div>
+              `).join('')}
+            </div>
+            <button id="mp-buy-ultra-btn" class="w-full py-3 rounded-2xl brand-grad text-white font-extrabold text-xs">👑 ${isKz ? 'Осы модты жинау (ULTRA · 4 990 ₸)' : 'Собрать этот мод (ULTRA · 4 990 ₸)'}</button>
+          </div>
+        `;
+        openModal(isKz ? '📦 Мықты мод · Ішінде не бар?' : '📦 Топовый мод · Что внутри?', html);
+        document.getElementById('mp-buy-ultra-btn')?.addEventListener('click', () => {
+          closeModal();
+          const ultraBtn = document.querySelector('[data-plan="ultra"]');
+          if (ultraBtn) ultraBtn.click();
+        });
+      }
+      document.getElementById('open-mod-preview-btn')?.addEventListener('click', openModPreviewModal);
 
       // --- Server News Feed ---
       function renderNewsFeed() {
