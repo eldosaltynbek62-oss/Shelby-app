@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 13:37",
+  "updated_at": "2026-12-16 13:38",
   "users": {
     "8596540184": {
       "uid": 8596540184,
@@ -58,7 +58,7 @@
       "balance": 0,
       "plan": "free",
       "joined_at": "2026-12-16 13:37",
-      "last_seen": "2026-12-16 13:37"
+      "last_seen": "2026-12-16 13:38"
     }
   },
   "pending_kaspi": [],
@@ -107,7 +107,19 @@
       "added_at": "2026-12-16 01:25"
     }
   },
-  "tickets": [],
+  "tickets": [
+    {
+      "id": "T-1863",
+      "uid": 8902873818,
+      "name": "Manager ( ZTX )",
+      "username": "@ZtxManager",
+      "subject": "Kak",
+      "message": "Эу",
+      "status": "open",
+      "reply": "",
+      "created_at": "2026-12-16 13:38"
+    }
+  ],
   "news": [],
   "perehodnik_banner": "by. t.me/shelby_studios"
 }
